@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Produit | Maison Hathor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav id="navbar" class="scrolled">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">MAISON HATHOR</a>
+            <ul class="nav-links">
+                <li><a href="shop.html">Retour au Catalogue</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="cart.html"><i class="fas fa-shopping-bag"></i> <span id="cart-count">0</span></a>
+                <div class="menu-toggle" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section-padding container" style="margin-top: 50px;">
+        <div style="display: flex; gap: 4rem; flex-wrap: wrap;">
+            <!-- Product Image -->
+            <div style="flex: 1; min-width: 350px;">
+                <div class="glass" style="padding: 1rem; border-radius: 20px;">
+                    <img src="assets/hero.png" id="main-product-img" style="width: 100%; border-radius: 15px; object-fit: cover; aspect-ratio: 1;">
+                </div>
+                <!-- Thumbnails -->
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <div onclick="changeProductImage('assets/hero.png', this)" style="width: 80px; height: 80px; background: url('assets/hero.png') center/cover; border-radius: 10px; cursor: pointer; border: 1px solid var(--primary-gold);"></div>
+                    <div onclick="changeProductImage('assets/thumb1.png', this)" style="width: 80px; height: 80px; background: url('assets/thumb1.png') center/cover; border-radius: 10px; cursor: pointer; border: 1px solid transparent;"></div>
+                    <div onclick="changeProductImage('assets/thumb2.png', this)" style="width: 80px; height: 80px; background: url('assets/thumb2.png') center/cover; border-radius: 10px; cursor: pointer; border: 1px solid transparent;"></div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div style="flex: 1; min-width: 350px;">
+                <p style="color: var(--primary-gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">Bagues d'Exception</p>
+                <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem;">Bague Hathor Impériale</h1>
+                <p style="font-size: 2rem; color: var(--primary-gold); font-weight: 700; margin-bottom: 2rem;">1,250,000 FCFA</p>
+                
+                <p style="color: var(--text-grey); margin-bottom: 2rem; line-height: 1.8;">
+                    Sculptée dans l'or jaune 18 carats le plus pur, cette pièce emblématique abrite un diamant solitaire de 1.5 carats de pureté exceptionnelle. Chaque facette est taillée à la main par nos maîtres joailliers pour capturer l'éclat éternel de la lumière.
+                </p>
+
+                <div style="display: flex; gap: 1.5rem; margin-bottom: 3rem;">
+                    <button onclick="addToCart({id: 1, name: 'Bague Hathor Impériale', price: 1250000, img: 'assets/hero.png'})" class="btn btn-primary" style="flex: 2; padding: 15px;">Ajouter au Panier</button>
+                    <button class="btn btn-outline" style="flex: 1;"><i class="far fa-heart"></i></button>
+                </div>
+
+                <!-- Product Details Accordion Simulation -->
+                <div class="glass" style="padding: 1.5rem; border-radius: 10px;">
+                    <div style="border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                        <h4 style="display: flex; justify-content: space-between; cursor: pointer;">
+                            Matériaux & Origine <i class="fas fa-chevron-down"></i>
+                        </h4>
+                    </div>
+                    <div style="border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                        <h4 style="display: flex; justify-content: space-between; cursor: pointer;">
+                            Conseils d'Entretien <i class="fas fa-chevron-down"></i>
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lookbook / Suggestions -->
+    <section class="section-padding container">
+        <h2 style="margin-bottom: 2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">Vous aimerez aussi</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem;">
+            <div class="glass product-card" style="padding: 1rem; height: 200px; background: url('assets/necklace.png') center/cover; border-radius: 10px;"></div>
+            <div class="glass product-card" style="padding: 1rem; height: 200px; background: url('assets/bracelet.png') center/cover; border-radius: 10px;"></div>
+            <div class="glass product-card" style="padding: 1rem; height: 200px; background: url('assets/lb1.png') center/cover; border-radius: 10px;"></div>
+            <div class="glass product-card" style="padding: 1rem; height: 200px; background: url('assets/lb2.png') center/cover; border-radius: 10px;"></div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

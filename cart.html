@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre Panier | Maison Hathor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="scrolled">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">MAISON HATHOR</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="shop.html">Catalogue</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="menu-toggle" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section-padding container" style="margin-top: 50px;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--primary-gold);">Votre Panier</h1>
+        
+        <div style="display: flex; gap: 3rem; flex-wrap: wrap;">
+            <!-- Cart Items List -->
+            <div style="flex: 2; min-width: 300px;">
+                <div id="cart-items-container" class="glass" style="padding: 2rem;">
+                    <!-- Items will be injected here by JS -->
+                    <p id="empty-cart-msg" style="text-align: center; color: var(--text-grey);">Votre panier est vide.</p>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div style="flex: 1; min-width: 300px;">
+                <div class="glass" style="padding: 2rem; position: sticky; top: 120px;">
+                    <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Résumé</h3>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span>Sous-total</span>
+                        <span id="subtotal">0 FCFA</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span>Livraison</span>
+                        <span style="color: #25d366;">Gratuite</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; font-weight: 700; font-size: 1.2rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+                        <span>Total</span>
+                        <span id="total" style="color: var(--primary-gold);">0 FCFA</span>
+                    </div>
+                    <a href="checkout.html" id="checkout-btn" class="btn btn-primary" style="width: 100%; text-align: center; display: none;">Commander</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+        });
+
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('hathor_cart')) || [];
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            checkoutBtn.style.display = 'block';
+            container.innerHTML = '';
+
+            let grandTotal = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                grandTotal += itemTotal;
+
+                const itemHtml = `
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--glass-border);">
+                        <img src="${item.img}" style="width: 80px; height: 80px; border-radius: 10px; object-fit: cover;">
+                        <div style="flex-grow: 1;">
+                            <h4 style="margin-bottom: 0.3rem;">${item.name}</h4>
+                            <p style="color: var(--primary-gold); font-weight: 600;">${item.price.toLocaleString()} FCFA</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <button onclick="changeQty(${index}, -1)" style="background: none; border: 1px solid var(--primary-gold); color: var(--primary-gold); width: 25px; height: 25px; cursor: pointer;">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeQty(${index}, 1)" style="background: none; border: 1px solid var(--primary-gold); color: var(--primary-gold); width: 25px; height: 25px; cursor: pointer;">+</button>
+                        </div>
+                        <div style="text-align: right; min-width: 120px;">
+                            <p style="font-weight: 700;">${itemTotal.toLocaleString()} FCFA</p>
+                            <button onclick="removeFromCart(${index})" style="color: #ff4d4d; background: none; border: none; font-size: 0.8rem; cursor: pointer; margin-top: 0.5rem;">Supprimer</button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += itemHtml;
+            });
+
+            document.getElementById('subtotal').innerText = grandTotal.toLocaleString() + ' FCFA';
+            document.getElementById('total').innerText = grandTotal.toLocaleString() + ' FCFA';
+        }
+
+        function changeQty(index, delta) {
+            let cart = JSON.parse(localStorage.getItem('hathor_cart')) || [];
+            cart[index].quantity += delta;
+            
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            localStorage.setItem('hathor_cart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+        }
+
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('hathor_cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('hathor_cart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+        }
+    </script>
+</body>
+</html>

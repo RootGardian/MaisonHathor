@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue | Maison Hathor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="scrolled">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">MAISON HATHOR</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="shop.html">Catalogue</a></li>
+                <li><a href="admin/dashboard.html">Mon Espace</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="cart.html"><i class="fas fa-shopping-bag"></i> <span id="cart-count">0</span></a>
+                <div class="menu-toggle" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header style="padding: 150px 0 50px; text-align: center;">
+        <h1 style="font-size: 3rem; color: var(--primary-gold);">Le Catalogue</h1>
+        <p style="color: var(--text-grey);">L'excellence à votre portée</p>
+    </header>
+
+    <section class="shop-container container section-padding" style="padding-top: 0;">
+        <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+            <!-- Filters Sidebar -->
+            <aside style="flex: 1; min-width: 250px;">
+                <div class="glass" style="padding: 2rem; position: sticky; top: 120px;">
+                    <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Filtres</h3>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="font-size: 0.9rem; text-transform: uppercase; margin-bottom: 1rem; color: var(--primary-gold);">Catégorie</h4>
+                        <ul class="filter-list">
+                            <li><label style="cursor: pointer;"><input type="radio" name="cat" onclick="filterByCategory('toutes')" checked> Toutes</label></li>
+                            <li><label style="cursor: pointer;"><input type="radio" name="cat" onclick="filterByCategory('bagues')"> Bagues</label></li>
+                            <li><label style="cursor: pointer;"><input type="radio" name="cat" onclick="filterByCategory('colliers')"> Colliers</label></li>
+                            <li><label style="cursor: pointer;"><input type="radio" name="cat" onclick="filterByCategory('bracelets')"> Bracelets</label></li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="font-size: 0.9rem; text-transform: uppercase; margin-bottom: 1rem; color: var(--primary-gold);">Matériaux</h4>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox"> Or 18K</label></li>
+                            <li><label><input type="checkbox"> Diamants</label></li>
+                            <li><label><input type="checkbox"> Perles</label></li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <main style="flex: 3; min-width: 300px;">
+                <div id="product-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;">
+                    <!-- Product Card 1 -->
+                    <div class="glass product-card" style="padding: 1.5rem; transition: var(--transition-smooth);">
+                        <a href="product.html">
+                            <div style="height: 250px; background: url('assets/hero.png') center/cover; border-radius: 10px; margin-bottom: 1.5rem;"></div>
+                            <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-white);">Bague Hathor Impériale</h3>
+                        </a>
+                        <p style="color: var(--text-grey); font-size: 0.85rem; margin-bottom: 1rem;">Or jaune 18K, Diamant solitaire 1.5ct</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 700; color: var(--primary-gold); font-size: 1.2rem;">1,250,000 FCFA</span>
+                            <button onclick="addToCart({id: 1, name: 'Bague Hathor Impériale', price: 1250000, img: 'assets/hero.png'})" class="btn btn-primary" style="padding: 10px 15px;"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="glass product-card" style="padding: 1.5rem;">
+                        <a href="product.html">
+                            <div style="height: 250px; background: url('assets/necklace.png') center/cover; border-radius: 10px; margin-bottom: 1.5rem;"></div>
+                            <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-white);">Collier Cléopâtre</h3>
+                        </a>
+                        <p style="color: var(--text-grey); font-size: 0.85rem; margin-bottom: 1rem;">Perles de culture, fermoir Or Rose</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 700; color: var(--primary-gold); font-size: 1.2rem;">850,000 FCFA</span>
+                            <button onclick="addToCart({id: 2, name: 'Collier Cléopâtre', price: 850000, img: 'assets/necklace.png'})" class="btn btn-primary" style="padding: 10px 15px;"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="glass product-card" style="padding: 1.5rem;">
+                        <a href="product.html">
+                            <div style="height: 250px; background: url('assets/bracelet.png') center/cover; border-radius: 10px; margin-bottom: 1.5rem;"></div>
+                            <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-white);">Bracelet Nuit Étoilée</h3>
+                        </a>
+                        <p style="color: var(--text-grey); font-size: 0.85rem; margin-bottom: 1rem;">Saphirs bleus et Argent massif</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 700; color: var(--primary-gold); font-size: 1.2rem;">450,000 FCFA</span>
+                            <button onclick="addToCart({id: 3, name: 'Bracelet Nuit Étoilée', price: 450000, img: 'assets/bracelet.png'})" class="btn btn-primary" style="padding: 10px 15px;"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <footer style="padding: 50px 0; border-top: 1px solid var(--glass-border); text-align: center;">
+        <div class="container">
+            <p class="logo" style="margin-bottom: 1rem;">MAISON HATHOR</p>
+            <p style="color: var(--text-grey); font-size: 0.9rem;">&copy; 2026 Maison Hathor. L'art de la joaillerie.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <style>
+        .filter-list { padding-left: 0.5rem; }
+        .filter-list li { margin-bottom: 0.8rem; font-size: 0.9rem; }
+        .filter-list input { margin-right: 10px; accent-color: var(--primary-gold); }
+        .product-card:hover { transform: translateY(-10px); border-color: var(--primary-gold); }
+    </style>
+</body>
+</html>
